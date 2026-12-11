@@ -6,6 +6,10 @@
 # Optional env: WS_PATH (default /ray), PORT (default 3000).
 set -eu
 
+# Copy read-only site template to writable temp location
+mkdir -p /tmp/site
+cp -r /srv/site/* /tmp/site/ 2>/dev/null || true
+
 if [ -z "${UUID:-}" ]; then
   echo "FATAL: UUID env var is required" >&2
   exit 1
