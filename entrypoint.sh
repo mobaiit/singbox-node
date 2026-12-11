@@ -55,9 +55,9 @@ EOF
 # Render the subscription page under the secret suffix (a plain static page,
 # indistinguishable from a blog sub-page; it assembles the link in the
 # browser from the current host + the baked-in UUID/WS path).
-mkdir -p "/srv/site${SUB_PATH}"
+mkdir -p "/tmp/site${SUB_PATH}"
 sed -e "s/__UUID__/${UUID}/g" -e "s|__WS_PATH__|${WS_PATH}|g" \
-  /app/sub-template.html > "/srv/site${SUB_PATH}/index.html"
+  /app/sub-template.html > "/tmp/site${SUB_PATH}/index.html"
 
 echo "starting sing-box (loopback) + caddy on :${PORT}, ws path ${WS_PATH}"
 echo "subscription page ready (its path is /<your UUID>)"
