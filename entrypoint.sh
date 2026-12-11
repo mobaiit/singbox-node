@@ -33,8 +33,8 @@ PORT="${PORT:-3000}"
 SUB_PATH="/${UUID}"
 export WS_PATH PORT SUB_PATH
 
-mkdir -p /etc/sing-box
-cat > /etc/sing-box/config.json <<EOF
+mkdir -p /tmp/sing-box
+cat > /tmp/sing-box/config.json <<EOF
 {
   "log": { "level": "info", "timestamp": true },
   "inbounds": [
@@ -61,7 +61,7 @@ sed -e "s/__UUID__/${UUID}/g" -e "s|__WS_PATH__|${WS_PATH}|g" \
 
 echo "starting sing-box (loopback) + caddy on :${PORT}, ws path ${WS_PATH}"
 echo "subscription page ready (its path is /<your UUID>)"
-sing-box run -c /etc/sing-box/config.json &
+sing-box run -c /tmp/sing-box/config.json &
 SB_PID=$!
 trap 'kill $SB_PID 2>/dev/null || true' TERM INT EXIT
 exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
